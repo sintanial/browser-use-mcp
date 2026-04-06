@@ -7,10 +7,10 @@ ARG VERSION=0.1.0
 
 LABEL org.opencontainers.image.title="bu-mcp" \
       org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.description="bu_mcp: MCP Streamable HTTP server (browser-use). Default path /mcp. README: https://github.com/sintanial/browser-use-mcp/blob/main/README.md | Tools: https://github.com/sintanial/browser-use-mcp/blob/main/TOOLS.md | Agents: https://github.com/sintanial/browser-use-mcp/blob/main/AGENTS.md" \
+      org.opencontainers.image.description="MCP Streamable HTTP server (browser-use): headless Chromium or Browser Use Cloud, tools session_start/status/supplement/close. HTTP path /mcp." \
       org.opencontainers.image.url="https://hub.docker.com/r/sintanial/bu-mcp" \
-      org.opencontainers.image.source="https://github.com/sintanial/browser-use-mcp" \
-      org.opencontainers.image.documentation="https://github.com/sintanial/browser-use-mcp/blob/main/README.md" \
+      org.opencontainers.image.source="https://github.com/sintanial/bu_mcp" \
+      org.opencontainers.image.documentation="https://github.com/sintanial/bu_mcp/blob/main/README.md" \
       org.opencontainers.image.vendor="sintanial"
 
 ENV DEBIAN_FRONTEND=noninteractive \

@@ -1,6 +1,10 @@
 # bu_mcp
 
-MCP server on top of [browser-use](https://github.com/browser-use/browser-use): long-lived browser sessions, status polling, and follow-up tasks (`session_supplement`) without starting from scratch each time.
+**What it is:** a **Streamable HTTP [MCP](https://modelcontextprotocol.io/) server** so AI assistants can drive a **real browser** through [browser-use](https://github.com/browser-use/browser-use). You get long-lived sessions (`session_id`), live debug URL, polling (`session_status`), follow-up instructions (`session_supplement`), and clean shutdown (`session_close`). **Local mode** runs **headless Chromium** inside the container with a persistent profile; **cloud mode** (optional) uses Browser Use Cloud with your profile id.
+
+**Who it is for:** anyone wiring Cursor, Claude Desktop, OpenClaw, or custom MCP clients to automation that needs cookies, JS, and multi-step browsing—not just static HTTP fetches.
+
+**Official Docker image:** [`sintanial/bu-mcp`](https://hub.docker.com/r/sintanial/bu-mcp) — `docker pull sintanial/bu-mcp:latest` (see [Docker](#docker) below).
 
 **Agents:** read **`AGENTS.md`** first, then **`TOOLS.md`** for the full tool contract.
 
@@ -55,13 +59,25 @@ Secrets: **`OPENAI_API_KEY`** / **`ANTHROPIC_API_KEY`** / **`BROWSER_USE_API_KEY
 
 ## Docker
 
+**Pull and run** (minimal; set at least one LLM key):
+
+```bash
+docker run --shm-size=2g -p 8765:8765 \
+  -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+  sintanial/bu-mcp:latest
+```
+
+MCP endpoint: **`http://127.0.0.1:8765/mcp`**. Use **`--shm-size=2g`** (or more) so Chromium is stable.
+
+**Compose** (build from this repo):
+
 ```bash
 cp .env.example .env   # optional
 docker compose build
 docker compose up -d bu-mcp
 ```
 
-MCP URL from host: **`http://127.0.0.1:8765/mcp`**. Volume **`bu_mcp_profile`** → **`/data/bu-mcp-profile`**.
+MCP URL from host: **`http://127.0.0.1:8765/mcp`**. Volume **`bu_mcp_profile`** → **`/data/bu-mcp-profile`** (persistent local browser profile).
 
 ---
 
