@@ -2,7 +2,7 @@
 
 **What it is:** a **Streamable HTTP [MCP](https://modelcontextprotocol.io/) server** so AI assistants can drive a **real browser** through [browser-use](https://github.com/browser-use/browser-use). You get long-lived sessions (`session_id`), live debug URL, polling (`session_status`), follow-up instructions (`session_supplement`), and clean shutdown (`session_close`). **Local mode** runs **headless Chromium** inside the container with a persistent profile; **cloud mode** (optional) uses Browser Use Cloud with your profile id.
 
-**Who it is for:** anyone wiring Cursor, Claude Desktop, OpenClaw, or custom MCP clients to automation that needs cookies, JS, and multi-step browsing—not just static HTTP fetches.
+**Who it is for:** anyone wiring Cursor, Claude Desktop, or custom MCP clients to automation that needs cookies, JS, and multi-step browsing—not just static HTTP fetches.
 
 **Official Docker image:** [`sintanial/bu-mcp`](https://hub.docker.com/r/sintanial/bu-mcp) — `docker pull sintanial/bu-mcp:latest` (see [Docker](#docker) below).
 
@@ -87,7 +87,7 @@ MCP URL from host: **`http://127.0.0.1:8765/mcp`**. Volume **`bu_mcp_profile`** 
 |------|----------|
 | [`AGENTS.md`](AGENTS.md) | Short rules and flow for coding agents |
 | [`TOOLS.md`](TOOLS.md) | Normative MCP tool definitions for this server |
-| [`SKILL.md`](SKILL.md) | Optional OpenClaw skill id **`bu_mcp`** (copy to `~/.openclaw/skills/bu_mcp/` or use `skills.load.extraDirs`) |
+| [`SKILL.md`](SKILL.md) | Optional skill descriptor for AI agents |
 
 ### Package layout (`bu_mcp/`)
 

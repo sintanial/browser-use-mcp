@@ -6,9 +6,8 @@ description: >-
   wiring HTTP MCP, Docker, env keys, or the session workflow for Browser Use
   Cloud vs local Chromium.
 metadata:
-  openclaw:
-    requires:
-      bins: ["python3"]
+  requires:
+    bins: ["python3"]
 ---
 
 # bu_mcp (browser-use MCP)
@@ -35,10 +34,6 @@ metadata:
 2. Poll `session_status` until done or blocked
 3. If user input needed → `session_supplement` (same `session_id`, one `task` string)
 4. When finished → `session_close`
-
-## OpenClaw
-
-Install this skill by copying **`SKILL.md`** to **`~/.openclaw/skills/bu_mcp/SKILL.md`** (create the `bu_mcp` folder), or add the **repository root** to **`skills.load.extraDirs`** in `openclaw.json` if your version loads `SKILL.md` from that tree. Register the MCP Streamable HTTP URL per OpenClaw docs.
 
 ## Docker
 

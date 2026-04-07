@@ -32,6 +32,6 @@ Use this file when working in **this repository** or when driving the **bu_mcp**
 - CLI: **`bu-mcp`**
 - Module entry: `python -m bu_mcp`
 
-## Optional skill (OpenClaw / shared skills dirs)
+## Optional skill
 
-- **`SKILL.md`** (repo root) — same content; skill id **`bu_mcp`**. For OpenClaw, copy to `~/.openclaw/skills/bu_mcp/SKILL.md` or point `skills.load.extraDirs` at this repo root.
+- **`SKILL.md`** (repo root) — skill descriptor for AI agents; skill id **`bu_mcp`**.
