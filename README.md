@@ -104,6 +104,29 @@ MCP URL from host: **`http://127.0.0.1:8765/mcp`**. Volume **`bu_mcp_profile`** 
 
 ---
 
+## OpenClaw plugin
+
+The `openclaw-plugin/` directory contains a native OpenClaw plugin that spawns and manages the bu-mcp process. To use it, add the path to your OpenClaw config:
+
+```json5
+{
+  plugins: {
+    load: { paths: ["/path/to/bu-mcp/openclaw-plugin"] },
+    entries: {
+      "openclaw-bu-mcp": { enabled: true }
+    }
+  }
+}
+```
+
+Or install via CLI:
+
+```bash
+openclaw plugins install ./openclaw-plugin
+```
+
+---
+
 ## Security
 
 No committed secrets. Use `.env` (gitignored) or your orchestrator’s secret store.

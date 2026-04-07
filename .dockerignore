@@ -10,3 +10,4 @@ build/
 
 # Not needed inside runtime image
 tests/
+openclaw-plugin/

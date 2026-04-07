@@ -1,0 +1,38 @@
+{
+  "id": "openclaw-bu-mcp",
+  "enabledByDefault": false,
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "command": {
+        "type": "string",
+        "description": "Command to start the bu-mcp server (default: bu-mcp)"
+      },
+      "host": {
+        "type": "string",
+        "description": "Host for the bu-mcp HTTP server (default: 127.0.0.1)"
+      },
+      "port": {
+        "type": "integer",
+        "description": "Port for the bu-mcp HTTP server (default: 8765)"
+      },
+      "mcpPath": {
+        "type": "string",
+        "description": "MCP endpoint path (default: /mcp)"
+      },
+      "openaiApiKey": {
+        "type": "string",
+        "description": "OpenAI API key for browser-use LLM agent (falls back to container OPENAI_API_KEY)"
+      },
+      "anthropicApiKey": {
+        "type": "string",
+        "description": "Anthropic API key for browser-use LLM agent"
+      },
+      "browserUseApiKey": {
+        "type": "string",
+        "description": "Browser Use cloud API key (for remote browser profiles)"
+      }
+    }
+  }
+}
